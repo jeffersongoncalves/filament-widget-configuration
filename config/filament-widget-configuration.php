@@ -20,7 +20,7 @@ return [
     | Lazy Loading
     |--------------------------------------------------------------------------
     |
-    | Global default applied to `Filament\Widgets\Widget::$isLazy`. Only
+    | Global default applied to `Filament\Widgets\Widget::$isLazyLoaded`. Only
     | applied to widgets that have NOT customized their own lazy-loading
     | behavior.
     |

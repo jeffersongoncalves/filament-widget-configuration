@@ -108,7 +108,7 @@ it('applies the configured lazy default to widgets that have not customized it',
 
     WidgetConfigurationPlugin::make()->apply();
 
-    expect(staticProperty(PlainWidget::class, 'isLazy'))->toBeFalse();
+    expect(staticProperty(PlainWidget::class, 'isLazyLoaded'))->toBeFalse();
 });
 
 it('leaves widgets alone that already customized their own lazy default', function () {
@@ -116,7 +116,7 @@ it('leaves widgets alone that already customized their own lazy default', functi
 
     WidgetConfigurationPlugin::make()->apply();
 
-    expect(staticProperty(CustomLazyWidget::class, 'isLazy'))->toBeTrue();
+    expect(staticProperty(CustomLazyWidget::class, 'isLazyLoaded'))->toBeTrue();
 });
 
 it('prefers a fluent lazy default over the config value', function () {
@@ -124,5 +124,5 @@ it('prefers a fluent lazy default over the config value', function () {
 
     WidgetConfigurationPlugin::make()->lazy(false)->apply();
 
-    expect(staticProperty(PlainWidget::class, 'isLazy'))->toBeFalse();
+    expect(staticProperty(PlainWidget::class, 'isLazyLoaded'))->toBeFalse();
 });

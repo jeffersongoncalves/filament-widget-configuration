@@ -67,7 +67,7 @@ class WidgetConfigurationPlugin implements Plugin
     }
 
     /**
-     * Global default for `Widget::$isLazy`.
+     * Global default for `Widget::$isLazyLoaded`.
      */
     public function lazy(bool $condition = true): static
     {
@@ -77,7 +77,7 @@ class WidgetConfigurationPlugin implements Plugin
     }
 
     /**
-     * `Widget::$isLazy` is still static on Filament 4/5, so it is overridden
+     * `Widget::$isLazyLoaded` is still static on Filament 6, so it is overridden
      * directly, once, the same way as on Filament 3. `$pollingInterval` is
      * no longer static, so it is only resolved here and applied per widget
      * instance by `Support\WidgetPollingIntervalHook`.
@@ -86,7 +86,7 @@ class WidgetConfigurationPlugin implements Plugin
     {
         static::$appliedPollingInterval = $this->resolvePollingInterval();
 
-        $this->overrideStaticProperty(Widget::class, 'isLazy', $this->resolveLazy());
+        $this->overrideStaticProperty(Widget::class, 'isLazyLoaded', $this->resolveLazy());
     }
 
     public static function appliedPollingInterval(): ?string
