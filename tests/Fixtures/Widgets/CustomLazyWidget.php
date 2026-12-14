@@ -6,7 +6,7 @@ use Filament\Widgets\Widget;
 
 class CustomLazyWidget extends Widget
 {
-    protected static bool $isLazy = true;
+    protected static ?bool $isLazyLoaded = true;
 
     protected string $view = 'filament-widgets::table-widget';
 }
